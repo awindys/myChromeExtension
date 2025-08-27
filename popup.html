@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <!-- popup.html -->
+<input id="licenseInput" placeholder="输入授权码">
+<button id="saveLicense">保存</button>
+<div id="status"></div>
+<head>
+  <meta charset="utf-8">
+  <title>Text Saver</title>
+</head>
+<body>
+  <button id="saveBtn">保存选中内容</button>
+  <ul id="list"></ul>
+
+  <script src="popup.js">
+    chrome.storage.local.get(["license"], async ({ license }) => {
+  const parts = license.split("-");
+  const exp = parseInt(parts[1], 10);
+  const now = Math.floor(Date.now() / 1000);
+  const leftDays = Math.ceil((exp - now) / 86400);
+  document.getElementById("status").innerText = "剩余：" + leftDays + "天";
+});
+
+  </script>
+</body>
+</html>
